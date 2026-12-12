@@ -19,3 +19,8 @@ A spreadsheet decision model for a service business with limited appointment cap
 In the smoothed forecast, the baseline recovers investment in P20. A 3% higher average check and 3% lower materials cost bring that to P18; the 5%/5% scenario brings it to P17. The source inputs are a synthetic training dataset. These are scenario results, not estimates of impact for a real clinic.
 
 The five unchanged [CSV snapshots](data/) are included for reproducibility and inspection. The workbook is the runnable model; the CSV files do not contain its formulas or charts. See the [data dictionary and checks](docs/data-dictionary.md).
+
+## Presentation
+
+- [Six-slide case summary (PDF)](presentation/Clinic-Payback-LinkedIn-Final.pdf)
+- [LinkedIn-style preview (HTML)](presentation/Clinic-Payback-Feed-Preview-Final.html). Download and open in a browser to switch between mobile and desktop views.
