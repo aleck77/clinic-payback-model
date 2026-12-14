@@ -46,6 +46,31 @@ def load():
         curves.append((seq,first))
     return db,(history,styles,curves),{'workbook':sha(book),'claims':sha(claims_file),'storyboard':sha(DIR/'storyboard.md'),'renderer':sha(Path(__file__))}
 
+def qa_scenario(path, series):
+    """Apply one isolated preview curve after the release workbook is validated."""
+    import math
+    raw = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(raw,dict):
+        raise SystemExit('QA scenario JSON must be an object.')
+    if (raw.get('schema_version'), raw.get('scenario'), raw.get('periods')) != (1, 'aov_plus_3_materials_minus_3_p', list(range(13,25))):
+        raise SystemExit('Invalid QA scenario identity or periods.')
+    balance, rates = raw.get('balance'), raw.get('rates')
+    def nums(x, length):
+        return isinstance(x,list) and len(x)==length and all(type(v) in (float,int) and math.isfinite(v) for v in x)
+    if not nums(balance,12) or not nums(rates,2) or any(abs(v)>1 for v in rates):
+        raise SystemExit('Invalid QA balances or rates.')
+    hist, styles, curves = series
+    seq = [hist[-1], *balance]
+    first = next((p for p,v in enumerate(seq,12) if v>=0), None)
+    if first is None or type(raw.get('payback')) is not int or first != raw['payback']:
+        raise SystemExit('QA payback does not match the first nonnegative balance.')
+    def fmt(x):
+        return f'{x:+.0%}' if x else '0%'
+    styles, curves = list(styles), list(curves)
+    styles[2]=(f'AOV {fmt(rates[0])} / Cost {fmt(rates[1])}', *styles[2][1:])
+    curves[2]=(seq,first)
+    return hist, styles, curves
+
 def read_config(path):
     conf=json.loads(path.read_text(encoding='utf-8'))
     assert conf['schema_version']==1
@@ -223,6 +248,7 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('--out',required=True,type=Path)
     parser.add_argument('--config',type=Path,default=DIR/'motion.json')
+    parser.add_argument('--qa-scenario-data',type=Path,help='isolated draft input for the +3/-3 series in scene 4')
     opt=parser.parse_args()
     global BOUND,COPY
     BOUND,COPY=read_config(opt.config)
@@ -233,6 +259,9 @@ def main():
     if target.exists():
         raise SystemExit('Output directory already exists; choose a fresh path.')
     claims,series,inputs=load()
+    if opt.qa_scenario_data:
+        series=qa_scenario(opt.qa_scenario_data,series)
+        inputs["qa_scenario"]=sha(opt.qa_scenario_data)
     target.mkdir(parents=True)
     inputs['config']=sha(opt.config)
     mp4=target/'Clinic-Payback-Motion.mp4'
