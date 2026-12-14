@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "scenes": [
+    {
+      "seconds": 5,
+      "label": "01  /  CAPACITY",
+      "title": "More demand than slots"
+    },
+    {
+      "seconds": 6,
+      "label": "02  /  CAPACITY TEST",
+      "title": "More slots. Same payback."
+    },
+    {
+      "seconds": 10,
+      "label": "03  /  ACQUISITION",
+      "title": "From first visit to repeat"
+    },
+    {
+      "seconds": 8,
+      "label": "04  /  SCENARIOS",
+      "title": "What moves payback?"
+    },
+    {
+      "seconds": 5,
+      "label": "05  /  VISIT ECONOMICS",
+      "title": "Higher AOV isn’t enough."
+    },
+    {
+      "seconds": 6,
+      "label": "06  /  THE RECOMMENDATION",
+      "title": "Make room before running ads"
+    }
+  ]
+}
