@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "case_id": "clinic-payback",
+  "source_commit": "524c7049c4cd28982f287f9becb364c1df3e334d",
+  "data_classification": "synthetic training data",
+  "sources": {
+    "workbook": "workbooks/Clinic-Payback-Model.xlsx",
+    "slides": "presentation/Clinic-Payback-LinkedIn-Final.pdf",
+    "preview": "presentation/Clinic-Payback-Feed-Preview-Final.html",
+    "raw": "data/"
+  },
+  "claims": [
+    {
+      "id": "p15_baseline",
+      "slides": [
+        1,
+        2
+      ],
+      "measure": "baseline modeled requests, regular slots, unserved requests, and per-visit euros",
+      "values": {
+        "period": 15,
+        "requests": 565.27584796,
+        "regular_slots": 480,
+        "unserved": 85.27584796,
+        "aov_eur": 236.9464672,
+        "materials_eur": 81.94240413
+      },
+      "evidence": [
+        "Сценарии · расчёт!C25:H25",
+        "Сценарии · расчёт!N25",
+        "Сценарии · расчёт!V25"
+      ],
+      "display": [
+        "565 forecast requests",
+        "480 regular slots",
+        "85 expected unserved",
+        "€237 AOV",
+        "€82 materials"
+      ]
+    },
+    {
+      "id": "hiring",
+      "slides": [
+        2,
+        4
+      ],
+      "values": {
+        "incremental_slots": 120,
+        "p15_unserved_four": 85.27584796,
+        "p15_unserved_five": 0,
+        "p15_unused_five": 34.72415204,
+        "p16_unserved_four": 129.6408943,
+        "p16_unserved_five": 9.64089435,
+        "p15_cumulative_delta_eur": -3256.89708,
+        "p24_cumulative_delta_eur": 17038.84899,
+        "payback_period_four": 20,
+        "payback_period_five": 20
+      },
+      "evidence": [
+        "Сценарии · расчёт!E25:H26",
+        "Сценарии · расчёт!E73:H74",
+        "Сценарии · расчёт!M25",
+        "Сценарии · расчёт!M73",
+        "Сценарии · расчёт!M34",
+        "Сценарии · расчёт!M82",
+        "Сценарии · расчёт!H16:H20"
+      ],
+      "usage_note": "The P15 difference is cumulative relative to base, not salary or full hiring cost. Later cumulative balance improves; hire is not categorically bad."
+    },
+    {
+      "id": "funnel_and_return",
+      "slides": [
+        3
+      ],
+      "values": {
+        "acquisition_periods": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "return_window_working_days": 40,
+        "paid": {
+          "contacts": 1068,
+          "requested": 907,
+          "visited": 789,
+          "eligible": 727,
+          "returned": 126
+        },
+        "referral": {
+          "contacts": 343,
+          "requested": 269,
+          "visited": 223,
+          "eligible": 181,
+          "returned": 52
+        },
+        "paid_all_observed_periods": {
+          "budget_eur": 51000,
+          "visited": 1205,
+          "cost_per_first_visit_eur": 42.32365145228216
+        }
+      },
+      "evidence": [
+        "Каналы · расчёт!A2:J3239",
+        "Каналы · расчёт!O2",
+        "Каналы · расчёт!Y2:Z2",
+        "Каналы · расчёт!AD2:AI2",
+        "Recover_REPORT!B25:M25",
+        "data/branding-2.3.csv",
+        "data/requests-2.3.csv",
+        "data/visits-2.3.csv"
+      ],
+      "usage_note": "Percentages in the funnel use acquired contacts. Return uses eligible first-visit clients. €42.32 is for all observed periods; do not treat it as cohort cost or prove causality."
+    },
+    {
+      "id": "payback",
+      "slides": [
+        4
+      ],
+      "values": {
+        "historical_close_p12_eur": -70558,
+        "base_p": 20,
+        "aov_plus_3_materials_minus_3_p": 18,
+        "aov_plus_5_materials_minus_5_p": 17,
+        "aov_plus_5_only_p": 17,
+        "fifth_clinician_p": 20
+      },
+      "evidence": [
+        "Сценарии · расчёт!B12",
+        "Сценарии · расчёт!A16:H20",
+        "Сценарии · расчёт!O3:T14"
+      ],
+      "usage_note": "First nonnegative cumulative balance, not first operating profit. Scenario assumes no price elasticity or seasonality. Cost = materials per visit, not all expenses. +5% only is a verified workbook control, not a series in the final carousel."
+    },
+    {
+      "id": "clinicians_p12",
+      "slides": [
+        5
+      ],
+      "values": {
+        "period": 12,
+        "higher_aov": {
+          "visits": 113,
+          "aov_eur": 255.38938,
+          "materials_eur": 95.15929,
+          "after_materials_eur": 160.23009
+        },
+        "lower_materials": {
+          "visits": 113,
+          "aov_eur": 222.97345,
+          "materials_eur": 70.71681,
+          "after_materials_eur": 152.25664
+        }
+      },
+      "evidence": [
+        "data/visits-2.3.csv: Period=12; Doctor ID DOCTOR_013 and DOCTOR_010; Service Price and Service Cost"
+      ],
+      "usage_note": "Illustrative clinicians, not a controlled comparison. After materials excludes staffing and overhead."
+    },
+    {
+      "id": "decision_rule",
+      "slides": [
+        6
+      ],
+      "evidence": [
+        "Клиника · дашборд!A14:C22",
+        "Каналы · расчёт!AA12"
+      ],
+      "usage_note": "Proposed: hold paid expansion when regular slots are full; test only with spare slots and enough incremental contribution. This is a decision rule, not proven ad impact."
+    }
+  ]
+}
