@@ -23,4 +23,5 @@ The five unchanged [CSV snapshots](data/) are included for reproducibility and i
 ## Presentation
 
 - [Six-slide case summary (PDF)](presentation/Clinic-Payback-LinkedIn-Final.pdf)
+- [40-second motion walkthrough (MP4)](presentation/Clinic-Payback-Motion.mp4). Silent, using the same synthetic case data.
 - [LinkedIn-style preview (HTML)](presentation/Clinic-Payback-Feed-Preview-Final.html). Download and open in a browser to switch between mobile and desktop views.
