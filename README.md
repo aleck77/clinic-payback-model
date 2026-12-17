@@ -2,7 +2,7 @@
 
 A spreadsheet decision model for a service business with limited appointment capacity. It links demand, staffing, acquisition and visit economics to two different questions: when operations turn profitable and when the original investment is recovered.
 
-![Model result: historical and projected cumulative balance](assets/payback.svg)
+![Four modeled payback scenarios: base P20, fifth clinician P20, +3% average order value and -3% materials cost P18, +5% and -5% P17](assets/payback-scenarios.svg)
 
 ## Open and try
 
@@ -23,5 +23,5 @@ The five unchanged [CSV snapshots](data/) are included for reproducibility and i
 ## Presentation
 
 - [Six-slide case summary (PDF)](presentation/Clinic-Payback-LinkedIn-Final.pdf)
-- [40-second motion walkthrough (MP4)](presentation/Clinic-Payback-Motion.mp4). Silent, using the same synthetic case data.
+- [Watch the 40-second walkthrough on YouTube](https://www.youtube.com/shorts/6bHKXe0uEJA) or [download the original MP4](presentation/Clinic-Payback-Motion.mp4). Silent, using the same synthetic case data.
 - [LinkedIn-style preview (HTML)](presentation/Clinic-Payback-Feed-Preview-Final.html). Download and open in a browser to switch between mobile and desktop views.
